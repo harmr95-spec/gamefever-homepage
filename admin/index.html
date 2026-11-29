@@ -93,7 +93,7 @@
       auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
     });
     const AUSWAHL = `*, melder:profil!meldung_von_profil_fkey(anzeigename, alias),
-      spiel:spielpool!meldung_spiel_id_fkey(id, name, bild_version, bild_url),
+      spiel:spielpool!meldung_spiel_id_fkey(id, name, bild_version, bild_url, bgg_id),
       ziel:spielpool!meldung_ziel_spiel_id_fkey(id, name),
       ausgabe:spiel_ausgabe!meldung_ausgabe_id_fkey(id, verlag, jahr, barcode, spiel_id),
       profil:profil!meldung_profil_id_fkey(id, anzeigename, alias, gesperrt_bis, avatar_version)`;
@@ -277,6 +277,21 @@
         if (m.art === 'bild' && m.spiel?.bild_version && !m.spiel.bild_url) knoepfe.push(el('button', { class: 'gefahr', onclick: () => aktion(async () => {
           await client.storage.from('spielbilder').remove(['banner.webp', 'kachel.webp', 'banner.jpg', 'kachel.jpg'].map((f) => `${m.spiel.id}/${f}`));
           pruefe(await client.rpc('admin_spielbild_entfernen', { p_spiel: m.spiel.id, p_meldung: m.id })); }, 'Foto des Spiels entfernen?') }, 'Foto entfernen'));
+        // Spiel frisch von BGG holen (Namen, Ausgaben, Erweiterungen) – BGG-Daten ändern wir nie selbst; die Meldung bleibt offen
+        if (m.spiel?.bgg_id || m.ausgabe) {
+          const spielId = m.spiel?.id ?? m.ausgabe.spiel_id;
+          const ergebnis = el('span', { class: 'hinweis', style: 'margin-left:8px' });
+          const knopf = el('button', { onclick: async () => {
+            knopf.disabled = true;
+            ergebnis.textContent = 'Wird geholt …';
+            const { data, error } = await client.functions.invoke('bgg', { body: { aktion: 'auffrischen', spiel_id: spielId } });
+            knopf.disabled = false;
+            ergebnis.textContent = error
+              ? `Hat nicht geklappt: ${(await error.context?.json?.().catch(() => null))?.error ?? error.message}`
+              : `Neu geholt – ${data.ausgaben} Ausgabe(n) aktualisiert. Prüfe, ob das Problem damit gelöst ist.`;
+          } }, 'Von BGG neu holen');
+          knoepfe.push(el('span', {}, knopf, ergebnis));
+        }
         if (m.art === 'duplikat' && m.spiel && m.ziel) {
           for (const [behalten, weg] of [[m.ziel, m.spiel], [m.spiel, m.ziel]]) knoepfe.push(el('button', { onclick: () => aktion(async () => {
             pruefe(await client.rpc('spiele_zusammenfuehren', { p_behalten: behalten.id, p_weg: weg.id })); },
