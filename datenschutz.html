@@ -72,7 +72,7 @@
         <li><a href="#supabase">Server und Auftragsverarbeitung (Supabase, Strato)</a></li>
         <li><a href="#uebersetzung">Übersetzung von Spielbeschreibungen (Microsoft)</a></li>
         <li><a href="#geraet">Speicherung auf deinem Gerät</a></li>
-        <li><a href="#testphase">Testphase mit Expo Go und Google Play</a></li>
+        <li><a href="#testphase">Updates und App-Stores</a></li>
         <li><a href="#loeschung">Löschung des Kontos</a></li>
         <li><a href="#weitergabe">Keine Weitergabe, kein Tracking, keine Werbung</a></li>
         <li><a href="#sicherheit">Datensicherheit</a></li>
@@ -187,15 +187,15 @@
     <h2 id="push">12. Push-Nachrichten</h2>
     <p>Wenn du es auf deinem Handy erlaubst, schickt dir die App Push-Nachrichten – zum Beispiel bei Einladungen und Anfragen, Zu- und Absagen, als Erinnerung an deine Spieleabende, bei Freundschaftsanfragen, am Tag nach einem Wettbewerb mit der Bitte, gespielte Spiele zu bewerten, und bei Hinweisen der Moderation. Welche Gruppen du bekommst, stellst du in der App unter Profil → „Push-Nachrichten“ ein; Hinweise der Moderation lassen sich nicht abschalten. Die Erlaubnis kannst du jederzeit in den Einstellungen deines Handys zurücknehmen.</p>
     <ul>
-      <li><strong>Was wir speichern:</strong> eine Kennung für die Zustellung an dein Handy (Push-Token), ob es ein iPhone oder ein Android-Gerät ist, Sprache, Datumsformat und Zeitzone der App (damit die Nachricht in deiner Sprache und mit der richtigen Uhrzeit ankommt) sowie die Gruppen, die du abgeschaltet hast.</li>
+      <li><strong>Was wir speichern:</strong> eine Kennung für die Zustellung an dein Handy (Push-Token), ob es ein iPhone oder ein Android-Gerät ist, Sprache, Datumsformat und Zeitzone der App (damit die Nachricht in deiner Sprache und mit der richtigen Uhrzeit ankommt), die installierte App-Version (damit wir wissen, wann ältere Versionen nicht mehr genutzt werden) sowie die Gruppen, die du abgeschaltet hast.</li>
       <li><strong>Zustellung:</strong> Unser Server übergibt den Text und das Push-Token an den Push-Dienst von Expo (650 Industries, Inc., Palo Alto, USA). Expo leitet die Nachricht an Google (Firebase Cloud Messaging, Android) bzw. Apple (Apple Push Notification Service, iPhone) weiter, die sie auf deinem Handy zustellen. Der Text nennt, worum es geht – z. B. den Namen der Person, die dich einlädt, und den Titel des Abends – und ist je nach Einstellung deines Handys auch auf dem Sperrbildschirm zu sehen.</li>
       <li><strong>Löschung:</strong> Das Push-Token löschen wir, wenn du dich in der App abmeldest, dein Konto löschst, die App deinstallierst (sobald der Push-Dienst das meldet) oder die App sechs Monate lang nicht öffnest.</li>
     </ul>
     <p>Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du über die Abfrage deines Handys erteilst und dort jederzeit widerrufen kannst. Soweit dabei Daten in die USA übermittelt werden, ist dies durch EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) bzw. – soweit die Anbieter zertifiziert sind – durch das EU-U.S. Data Privacy Framework (Art. 45 DSGVO) abgesichert. Mehr dazu: <a href="https://expo.dev/privacy" rel="noopener">Datenschutzerklärung von Expo</a>.</p>
 
-    <h2 id="testphase">13. Testphase mit Expo Go und Google Play</h2>
-    <p>Während der Testphase läuft die App innerhalb der App „Expo Go“ der Expo (650 Industries, Inc., Palo Alto, USA). Für Expo Go selbst gelten die Datenschutzbestimmungen von Expo (<a href="https://expo.dev/privacy" rel="noopener">expo.dev/privacy</a>).</p>
-    <p>Sobald die App im Google Play Store veröffentlicht ist, verarbeitet Google beim Herunterladen Daten wie dein Google-Konto und den Zeitpunkt des Downloads. Darauf haben wir keinen Einfluss; es gelten die Datenschutzbestimmungen von Google (<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>).</p>
+    <h2 id="testphase">13. Updates und App-Stores</h2>
+    <p><strong>Updates der App:</strong> Kleinere Verbesserungen laden wir ohne den App-Store auf dein Handy. Dazu fragt die App beim Start und wenn du sie wieder öffnest beim Update-Dienst von Expo (650 Industries, Inc., Palo Alto, USA) nach, ob es eine neue Version gibt, und lädt sie gegebenenfalls herunter. Dabei werden technisch nötige Angaben übertragen (IP-Adresse, Plattform, installierte App-Version), aber keine Angaben zu deinem Konto. Es gelten die Datenschutzbestimmungen von Expo (<a href="https://expo.dev/privacy" rel="noopener">expo.dev/privacy</a>). Rechtsgrundlage ist unser berechtigtes Interesse an einer fehlerfreien, sicheren App (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p><strong>App-Stores:</strong> Ob eine neue Version im Store bereitsteht, fragt die App bei Google Play bzw. im App Store von Apple nach; dort wird das Update auch heruntergeladen. Google bzw. Apple verarbeiten dabei Daten wie dein Store-Konto und den Zeitpunkt des Downloads. Darauf haben wir keinen Einfluss; es gelten die Datenschutzbestimmungen von Google (<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>) bzw. Apple (<a href="https://www.apple.com/legal/privacy/" rel="noopener">apple.com/legal/privacy</a>).</p>
 
     <h2 id="loeschung">14. Löschung des Kontos</h2>
     <p>Du kannst dein Konto jederzeit selbst löschen: in der App (Profil → „Konto löschen“) oder ohne App auf <a href="konto-loeschen/">gamefeverapp.de/konto-loeschen</a>, nachdem du dich dort mit E-Mail und Passwort angemeldet hast. Hast du keinen Zugang mehr, schreib uns über die Adresse im Impressum; wir löschen das Konto dann innerhalb eines Monats. In jedem Fall passiert Folgendes sofort:</p>

@@ -73,7 +73,7 @@
         <li><a href="#supabase">Servers and data processing (Supabase, Strato)</a></li>
         <li><a href="#uebersetzung">Translation of game descriptions (Microsoft)</a></li>
         <li><a href="#geraet">Storage on your device</a></li>
-        <li><a href="#testphase">Testing phase with Expo Go and Google Play</a></li>
+        <li><a href="#testphase">Updates and app stores</a></li>
         <li><a href="#loeschung">Deleting your account</a></li>
         <li><a href="#weitergabe">No sharing, no tracking, no advertising</a></li>
         <li><a href="#sicherheit">Data security</a></li>
@@ -188,15 +188,15 @@
     <h2 id="push">12. Push notifications</h2>
     <p>If you allow it on your phone, the app sends you push notifications – for example about invitations and requests, who is coming or not, reminders of your game nights, friend requests, a request to rate the games you played the day after a competition, and notices from the moderators. You choose which groups you receive in the app under Profile → “Push notifications”; notices from the moderators cannot be switched off. You can withdraw your permission at any time in your phone’s settings.</p>
     <ul>
-      <li><strong>What we store:</strong> an identifier for delivery to your phone (push token), whether it is an iPhone or an Android device, the app’s language, date format and time zone (so the notification arrives in your language and with the correct time) and the groups you have switched off.</li>
+      <li><strong>What we store:</strong> an identifier for delivery to your phone (push token), whether it is an iPhone or an Android device, the app’s language, date format and time zone (so the notification arrives in your language and with the correct time), the installed app version (so we know when older versions are no longer in use) and the groups you have switched off.</li>
       <li><strong>Delivery:</strong> Our server passes the text and the push token to Expo’s push service (650 Industries, Inc., Palo Alto, USA). Expo forwards the notification to Google (Firebase Cloud Messaging, Android) or Apple (Apple Push Notification Service, iPhone), who deliver it to your phone. The text says what it is about – e.g. the name of the person inviting you and the title of the game night – and, depending on your phone’s settings, can also be seen on the lock screen.</li>
       <li><strong>Deletion:</strong> We delete the push token when you sign out of the app, delete your account, uninstall the app (as soon as the push service reports this) or do not open the app for six months.</li>
     </ul>
     <p>The legal basis is your consent (Art. 6 (1) (a) GDPR, § 25 (1) TDDDG), which you give via your phone’s prompt and can withdraw there at any time. Where data is transferred to the USA, this is safeguarded by EU standard contractual clauses (Art. 46 (2) (c) GDPR) or – where the providers are certified – by the EU-U.S. Data Privacy Framework (Art. 45 GDPR). More information: <a href="https://expo.dev/privacy" rel="noopener">Expo privacy policy</a>.</p>
 
-    <h2 id="testphase">13. Testing phase with Expo Go and Google Play</h2>
-    <p>During the testing phase, the app runs inside the app “Expo Go” by Expo (650 Industries, Inc., Palo Alto, USA). Expo’s privacy policy applies to Expo Go itself (<a href="https://expo.dev/privacy" rel="noopener">expo.dev/privacy</a>).</p>
-    <p>Once the app is published on the Google Play Store, Google processes data such as your Google account and the time of the download when you download it. We have no influence on this; Google’s privacy policy applies (<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>).</p>
+    <h2 id="testphase">13. Updates and app stores</h2>
+    <p><strong>App updates:</strong> We deliver smaller improvements to your phone without the app store. To do this, the app asks Expo’s update service (650 Industries, Inc., Palo Alto, USA) at start-up and when you open it again whether a new version is available, and downloads it if so. Only technically necessary information is transmitted (IP address, platform, installed app version), no information about your account. Expo’s privacy policy applies (<a href="https://expo.dev/privacy" rel="noopener">expo.dev/privacy</a>). The legal basis is our legitimate interest in a working, secure app (Art. 6(1)(f) GDPR).</p>
+    <p><strong>App stores:</strong> The app asks Google Play or Apple’s App Store whether a new version is available there; the update is also downloaded there. Google or Apple process data such as your store account and the time of the download. We have no influence on this; Google’s privacy policy (<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>) or Apple’s (<a href="https://www.apple.com/legal/privacy/" rel="noopener">apple.com/legal/privacy</a>) applies.</p>
 
     <h2 id="loeschung">14. Deleting your account</h2>
     <p>You can delete your account yourself at any time: in the app (Profile → “Delete account”) or without the app at <a href="../konto-loeschen/?lang=en">gamefeverapp.de/konto-loeschen</a>, after signing in there with your email and password. If you no longer have access, write to us at the address in the legal notice; we will then delete the account within one month. In any case, the following happens immediately:</p>
