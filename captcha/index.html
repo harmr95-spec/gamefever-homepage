@@ -8,7 +8,7 @@
   <!--
     Wird in der App eingebettet (WebView auf dem Handy, iframe in der Web-Version) und zeigt nur das Captcha.
     Das Ergebnis geht per Nachricht an die App: { gameFeverCaptcha: 'token' | 'abgelaufen' | 'fehler', token? }.
-    Parameter: ?sprache=de|en&thema=hell|dunkel
+    Parameter: ?sprache=de|en&thema=hell|dunkel&test=1 (test=1: Cloudflare-Test-Schlüssel für Test-Apps/Staging)
   -->
   <style>
     html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
@@ -40,6 +40,7 @@
 
     gfCaptcha(document.getElementById('feld'), {
       sprache: p.get('sprache') || 'auto',
+      test: p.get('test') === '1',
       thema: p.get('thema') === 'dunkel' ? 'dark' : p.get('thema') === 'hell' ? 'light' : 'auto',
       onToken: function (t) { senden('token', t); },
       onAbgelaufen: function () { senden('abgelaufen'); },
