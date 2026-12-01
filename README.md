@@ -1,6 +1,14 @@
 # gamefever-homepage
 
 Homepage von Game Fever: The Game Night Planner – www.gamefeverapp.de (GitHub Pages)
+## Arbeitsweise
+
+- Änderungen gehen direkt auf `main` (sofort online über GitHub Pages) – vorher im Browser prüfen.
+- Nur für größere Umbauten ein Zweig `feature/…`/`fix/…` mit Pull Request; nach dem Merge löscht ihn
+  `.github/workflows/zweige-aufraeumen.yml`.
+- Seiten mit Supabase (`confirm/`, `reset-password/`, `konto-loeschen/`) wählen das Projekt über `projekt.js`
+  (`?umgebung=test` → Staging).
+
 ## Links in die App
 
 - `abend/?id=<Event-ID>` – geteilter Spieleabend. Mit installierter App öffnen iPhone/Android direkt die App.

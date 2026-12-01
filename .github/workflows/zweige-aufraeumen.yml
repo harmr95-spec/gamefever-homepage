@@ -1,0 +1,23 @@
+# Löscht nach dem Merge eines Pull Requests seinen Arbeitszweig – nur `feature/…` und `fix/…`, nie `staging`/`main`.
+# Arbeitszweige sind die Ausnahme – Änderungen gehen in der Regel direkt auf `main` (Absprache mit Harm, 01.12.).
+name: Zweige aufräumen
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  loeschen:
+    name: Arbeitszweig löschen
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'fix/'))
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.head_ref }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
