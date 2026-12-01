@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../fonts/fonts.css">
   <script src="../sprache.js"></script>
   <script src="../vendor/supabase-js-2.119.2.js"></script>
+  <script src="../projekt.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -195,8 +196,8 @@
     });
 
     const client = supabase.createClient(
-      'https://ytouhihzxqyyyfsakgym.supabase.co',
-      'sb_publishable_Dd1WBx9H8M5DwidvoP5-Iw__dSaBz3P',
+      window.GF_PROJEKT.url,
+      window.GF_PROJEKT.key,
       { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
     );
 
