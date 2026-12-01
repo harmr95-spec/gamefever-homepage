@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../fonts/fonts.css">
   <script src="../sprache.js"></script>
   <script src="../vendor/supabase-js-2.119.2.js"></script>
+  <script src="../projekt.js"></script>
   <script src="../captcha.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -445,8 +446,8 @@
     });
 
     const client = supabase.createClient(
-      'https://ytouhihzxqyyyfsakgym.supabase.co',
-      'sb_publishable_Dd1WBx9H8M5DwidvoP5-Iw__dSaBz3P',
+      window.GF_PROJEKT.url,
+      window.GF_PROJEKT.key,
       { auth: { storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } }
     );
     const card = document.getElementById('card');
@@ -518,7 +519,7 @@
       });
       document.getElementById('vergessen').addEventListener('click', passwortVergessen);
       document.getElementById('anmelden').addEventListener('submit', (e) => { e.preventDefault(); anmelden(); });
-      captcha = gfCaptcha(document.getElementById('captcha'), { sprache: window.SPRACHE, thema: 'light' });
+      captcha = gfCaptcha(document.getElementById('captcha'), { sprache: window.SPRACHE, thema: 'light', test: window.GF_PROJEKT.test });
     }
 
     // Captcha (Cloudflare Turnstile) – jedes Token gilt nur für einen Versuch
