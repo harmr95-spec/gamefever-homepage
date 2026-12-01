@@ -7,10 +7,14 @@
  *   const captchaToken = await captcha.token();   // wartet, bis die Prüfung durch ist
  *   … supabase.auth.signInWithPassword({ email, password, options: { captchaToken } }) …
  *   captcha.neu();                                 // jedes Token gilt nur einmal
+ *   Option `test: true`: Cloudflare-Test-Schlüssel (für das Staging-Projekt)
  */
 (function () {
   // öffentlicher Site Key (Cloudflare → Turnstile → Widget „Game Fever“); der Secret Key liegt nur in Supabase
   var SITE_KEY = '0x4AAAAAAGW5GvKQvKl9J-U8';
+  // öffentlicher Cloudflare-Test-Schlüssel (besteht immer, Token nur für den Test-Secret-Key im Staging-Projekt gültig;
+  // das Live-Projekt lehnt solche Tokens ab) – für Test-Apps (`test: true`, siehe captcha/)
+  var TEST_SITE_KEY = '1x00000000000000000000AA';
   var WARTEZEIT = 30000;
   var geladen = null;
 
@@ -37,7 +41,7 @@
     laden().then(
       function () {
         id = window.turnstile.render(element, {
-          sitekey: SITE_KEY,
+          sitekey: o.test ? TEST_SITE_KEY : SITE_KEY,
           language: o.sprache || 'auto',
           theme: o.thema || 'auto',
           size: 'flexible',
