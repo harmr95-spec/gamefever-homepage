@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Game Fever – Spieleabend</title>
+  <title>Game Fever – Event</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="stylesheet" href="../fonts/fonts.css">
@@ -153,8 +153,8 @@
   <main>
     <div class="card">
       <span class="card-icon">🎲</span>
-      <h1 data-t="titel">Du bist zu einem Spieleabend eingeladen</h1>
-      <p data-t="text">Den Abend siehst du in der Game-Fever-App.</p>
+      <h1 data-t="titel">Du bist zu einem Event eingeladen</h1>
+      <p data-t="text">Das Event siehst du in der Game-Fever-App.</p>
       <a class="btn" id="oeffnen" href="/" data-t="oeffnen">In der App öffnen</a>
       <p class="klein" data-t="keineApp">Noch keine App? Game Fever gibt es bald im App Store und bei Google Play.</p>
     </div>
@@ -170,20 +170,20 @@
     // Geteilter Link aus der App: https://www.gamefeverapp.de/abend/?id=<Event-ID>. Ist die App installiert, öffnen
     // iPhone und Android sie direkt (Universal Links / App Links, siehe .well-known/); sonst landet man hier.
     // Der Knopf versucht es zusätzlich über das Schema gamefever:// (z. B. aus In-App-Browsern von Messengern).
-    // Bewusst ohne Daten zum Abend: Ob jemand ihn sehen darf, entscheidet die App nach der Anmeldung.
+    // Bewusst ohne Daten zum Event: Ob jemand es sehen darf, entscheidet die App nach der Anmeldung.
     const L = texteFuer({
       de: {
-        seitenTitel: 'Game Fever – Spieleabend',
-        titel: 'Du bist zu einem Spieleabend eingeladen',
-        text: 'Den Abend siehst du in der Game-Fever-App. Wenn du ihn dort nicht findest, ist er nur für Eingeladene sichtbar – frag beim Gastgeber nach einer Einladung.',
+        seitenTitel: 'Game Fever – Event',
+        titel: 'Du bist zu einem Event eingeladen',
+        text: 'Das Event siehst du in der Game-Fever-App. Wenn du es dort nicht findest, ist es nur für Eingeladene sichtbar – frag beim Gastgeber nach einer Einladung.',
         oeffnen: 'In der App öffnen',
         keineApp: 'Noch keine App? Game Fever gibt es bald im App Store und bei Google Play. <a href="/">Mehr über Game Fever</a>',
         ungueltig: 'Dieser Link ist unvollständig. Bitte lass ihn dir noch einmal schicken.',
       },
       en: {
-        seitenTitel: 'Game Fever – Game night',
-        titel: 'You are invited to a game night',
-        text: 'You can see the game night in the Game Fever app. If you cannot find it there, it is only visible to invited guests – ask the host for an invitation.',
+        seitenTitel: 'Game Fever – Event',
+        titel: 'You are invited to an event',
+        text: 'You can see the event in the Game Fever app. If you cannot find it there, it is only visible to invited guests – ask the host for an invitation.',
         oeffnen: 'Open in the app',
         keineApp: 'No app yet? Game Fever is coming soon to the App Store and Google Play. <a href="/">More about Game Fever</a>',
         ungueltig: 'This link is incomplete. Please ask for it to be sent again.',
